@@ -2,85 +2,9 @@
 
 This repository contains code for our spectral gating method that removes small components in the spectral domain before reconstructing the signal. It also contains code for competing methods and evaluating on the NOIZEUS birdsong dataset
 
-
-### 3. 📦 Configure the Project
-
-#### 🤖 Automated Configuration and Customization
-
-**New!!! - Automated configuration is now available - For new projects only**
-
-> ***!!!** - Make sure all in progress modifications are either commited or stashed.*
->
-> ***!!!** - Make you've read this section and get to know the structure and tools, as
-> it will also take care of the cleanup after initialization.*
->
-> ***!!!** - Script has been tested and generally works again after the first
-> initialization (Say, you want to change the package name or update the python
-> version).
-> However, unforeseen issues may occur in more advanced repositories.*
-
-- To try out the initialization without file modification:
-  ```bash
-  python scripts/auto_project_init_script.py --dry-run
-  ```
-- To initialize the project:
-  ```bash
-  python scripts/auto_project_init_script.py
-  ```
-
-#### ⚙️ Project Configurations
-
-**Define the important metadata**
-
-| File / Location  | Variable / Item                            | Action                                                                                                                                                                                             |
-| :--------------- | :----------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `pyproject.toml` | `description` (Line #4)                    | **RepUpdatelace** with your project description.                                                                                                                                                   |
-| `pyproject.toml` | `authors` (Line #5)                        | **Replace** with your name.                                                                                                                                                                        |
-| `pyproject.toml` | **(Optional)** `python =` (Line #6)        | **Update** `"python ="` if you plan on using a different version. Also update the [Python version](#-python-version) section, as well as the `PYTHON_VERSION` variable if this is the case.        |
-
-#### 📦 Customizing the project
-
-\**Setting a custom package name (Optional)*
-
-**Goal:** Rename the default `src/specprune` folder to your specific package name (e.g., `my_package`) to enable `from my_package import ...`.
-
-> **Note:** Your package name must use **`snake_case`** (lowercase with underscores).
->
-> - ❌ Bad: `my-package`, `MyPackage`
-> - ✅ Good: `my_package`
-
-| File / Location  | Variable / Item   | Action                                           |
-| :--------------- | :---------------- | :----------------------------------------------- |
-| **Project Root** | `src/specprune` folder | **Rename** this folder to your new package name. |
-| `pyproject.toml` | `name` (Line #2)  | **Replace** `"core"` with your new package name. |
-
-**Review Tooling:**
-
-- Read the `## 📦 Package & Environment Management` section below.
-- Pay special attention to the note on `poetry.lock` if you work across multiple clusters (e.g., DRAC and Mila).
-- The first time you run `poetry install`, it will create the `poetry.lock` file, locking your dependency versions.
-
-**Working Across Different Clusters (e.g., DRAC, Mila):**
-
-You may encounter dependency issues if you generate the `poetry.lock` file on one machine (e.g., Mila, with newer libraries) and then try to `poetry instlal` on another (e.g., DRAC, which often has older system libraries).
-
-**Recommendation:**
-
-- **If you work on DRAC:** It is usually recommended to **first** set up your environment on DRAC, especially if you plan on using DRAC's pre-built python wheels. This ensures you are using library versions compatible with the cluster's older environment, which will also work on newer systems like Mila or your local machine.
-- **If you encounter persistent issues:** As a last resort, you can add `poetry.lock` to your `.gitignore` file. This is generally discouraged as it reduces reproducibility. If you do this, you must be very careful to manage your dependencies in `pyproject.toml` with explicit version ranges (e.g., `pandas>=1.2.3,<1.3.0`).
-
-### 4. Final Cleanup
-
-1. **Delete This Section:** Remove this entire `## ⚠️ ATTENTION` section from your new `README.md`.
-2. **Update the README:** Change the title and description at the top of this file.
-3. **Add Instructions:** Fill out the `## 📖 Project Usage` section with instructions for *your* project.
-4. **Commit:** Commit your changes.
-
-______________________________________________________________________
-
 ## 🐍 Python Version
 
-This project uses **Python 3.11**.
+This project uses **Python 3.10**.
 
 The [Quick Start](#-quick-start) section provides a few ways of managing your python version for this project.
 
@@ -174,9 +98,7 @@ This method is common if you already use `conda` or `mamba` as your primary envi
 
 ## 📖 Project Usage
 
-\<INSERT_YOUR_INSTRUCTIONS_HERE>
-
-(e.g., How to run your main scripts, what the package does, basic examples)
+How to install / run scripts
 
 ## 🌐 Environment & Portability Note
 
