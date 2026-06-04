@@ -5,10 +5,10 @@
 # If you are not working on that cluster, feel free to use its more modern incarnation
 # https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
 [tool.poetry]
-name = "core"
+name = "specprune"
 version = "0.0.0"
-description = ""
-authors = ["Your Name <you@example.com>"]
+description = "This repository contains code for our spectral gating method that removes small components in the spectral domain before reconstructing the signal. It also contains code for competing methods and evaluating on the NOIZEUS birdsong dataset"
+authors = ["Author <- [Author] Julien Boussard [Email] julien.boussar@mila.quebec>"]
 license = "MIT"
 readme = "README.md"
 
@@ -22,7 +22,7 @@ readme = "README.md"
 # reproducibility
 #
 # ex. requests = "~2.31.0"
-python = ">=3.12,<3.13"
+python = ">=3.11,<3.12"
 pre-commit = "^4.5.1"
 
  [build-system]
@@ -30,7 +30,7 @@ pre-commit = "^4.5.1"
  build-backend = "poetry.core.masonry.api"
 
  packages = [
-     { include = "core", from = "src" }
+     { include = "specprune", from = "src" }
  ]
 
 #
@@ -78,7 +78,7 @@ max-attributes = 20
 
 [tool.black]
 line-length = 120
-target-version = ["py312"]
+target-version = ["py311"]
 
 [tool.isort]
 profile = "black"

@@ -29,18 +29,18 @@ except ImportError:
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 # Placeholders (These will be updated by the script itself after the first run)
-PLACEHOLDER_PACKAGE_NAME = "core"
-PLACEHOLDER_IMPORT_NAME = "my_awesome_project"
-PLACEHOLDER_PROJECT_NAME = "My Awesome Project"
-PLACEHOLDER_README_PROJECT_NAME = "\\<YOUR_PROJECT_NAME_HERE>"
-PLACEHOLDER_DESCRIPTION_TOML = ""
+PLACEHOLDER_PACKAGE_NAME = "specprune"
+PLACEHOLDER_IMPORT_NAME = "specprune"
+PLACEHOLDER_PROJECT_NAME = "Bioacoustics spectral gating"
+PLACEHOLDER_README_PROJECT_NAME = "Bioacoustics spectral gating"
+PLACEHOLDER_DESCRIPTION_TOML = "This repository contains code for our spectral gating method that removes small components in the spectral domain before reconstructing the signal. It also contains code for competing methods and evaluating on the NOIZEUS birdsong dataset"
 PLACEHOLDER_DESCRIPTION_README = "[Provide a brief, one-sentence description of your project here.]"
-PLACEHOLDER_PYTHON_VERSION = "3.12"
+PLACEHOLDER_PYTHON_VERSION = "3.11"
 PLACEHOLDER_AUTHOR = "Author"
-PLACEHOLDER_EMAIL = "author@example.com"
-PLACEHOLDER_CONDA_ENV = "core"
+PLACEHOLDER_EMAIL = "- [Author] Julien Boussard [Email] julien.boussar@mila.quebec"
+PLACEHOLDER_CONDA_ENV = null
 
-DEFAULT_PYTHON_VERSION = "3.12"
+DEFAULT_PYTHON_VERSION = "3.11"
 VALID_PYTHON_VERSIONS = ["3.11", "3.12", "3.13", "3.14"]
 DEFAULT_INSTALL_ENV = "poetry"
 VALID_INSTALL_ENVS = ["poetry", "conda"]

@@ -42,7 +42,7 @@ This repository contains code for our spectral gating method that removes small 
 
 \**Setting a custom package name (Optional)*
 
-**Goal:** Rename the default `src/core` folder to your specific package name (e.g., `my_package`) to enable `from my_package import ...`.
+**Goal:** Rename the default `src/specprune` folder to your specific package name (e.g., `my_package`) to enable `from my_package import ...`.
 
 > **Note:** Your package name must use **`snake_case`** (lowercase with underscores).
 >
@@ -51,7 +51,7 @@ This repository contains code for our spectral gating method that removes small 
 
 | File / Location  | Variable / Item   | Action                                           |
 | :--------------- | :---------------- | :----------------------------------------------- |
-| **Project Root** | `src/core` folder | **Rename** this folder to your new package name. |
+| **Project Root** | `src/specprune` folder | **Rename** this folder to your new package name. |
 | `pyproject.toml` | `name` (Line #2)  | **Replace** `"core"` with your new package name. |
 
 **Review Tooling:**
@@ -80,7 +80,7 @@ ______________________________________________________________________
 
 ## 🐍 Python Version
 
-This project uses **Python 3.12**.
+This project uses **Python 3.11**.
 
 The [Quick Start](#-quick-start) section provides a few ways of managing your python version for this project.
 
@@ -110,12 +110,12 @@ This method uses Poetry to create and manage a virtual environment directly with
 2. **Create Environment & Install:**
 
    ```bash
-   # If Python 3.12 is not available on your system
+   # If Python 3.11 is not available on your system
    # Experimental (Requires poetry >= 2.1.1)
-   poetry python install 3.12
+   poetry python install 3.11
 
-   # Create the environment using Python 3.12
-   poetry env use 3.12
+   # Create the environment using Python 3.11
+   poetry env use 3.11
 
    # Install all dependencies from pyproject.toml
    poetry install
