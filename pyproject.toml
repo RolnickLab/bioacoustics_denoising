@@ -1,37 +1,36 @@
-
-# This pyproject.toml is purposefully kept in the previous version. The reason is simply
-# while certain issues with it's use on the DRAC clusters are work through.
-# These issues stem from the problems with using 'poetry>=2.0.0' on DRAC.
-# If you are not working on that cluster, feel free to use its more modern incarnation
-# https://packaging.python.org/en/latest/guides/writing-pyproject-toml/
 [tool.poetry]
 name = "specprune"
-version = "0.0.0"
-description = "This repository contains code for our spectral gating method that removes small components in the spectral domain before reconstructing the signal. It also contains code for competing methods and evaluating on the NOIZEUS birdsong dataset"
-authors = ["Author <- [Author] Julien Boussard [Email] julien.boussar@mila.quebec>"]
-license = "MIT"
+version = "0.1.0"
+description = ""
+authors = ["Julien Boussard <julien.boussard@mila.quebec>"]
 readme = "README.md"
+packages = [{include ="specprune"}]
 
 [tool.poetry.dependencies]
-# Main dependencies that can be still installed with the command
-# `pip install -e .` and `pip install -e . --no-index` 
-# Ideal for main project dependencies and those that need to be installed
-# via DRAC pre-built wheels
-#
-# Strongly recommended to use ~ instead of ^ for better compatibility and 
-# reproducibility
-#
-# ex. requests = "~2.31.0"
-python = ">=3.11,<3.12"
-pre-commit = "^4.5.1"
+python = ">=3.10,<3.13"
+torchaudio = "^2.7.1"
 
- [build-system]
- requires = ["poetry-core"]
- build-backend = "poetry.core.masonry.api"
 
- packages = [
-     { include = "specprune", from = "src" }
- ]
+glasbey = "^0.3.0"
+dcase-util = "^0.2.20"
+sed-eval = "^0.2.1"
+numpy = "1.24"
+datasets = "^3.6.0"
+lightning = "^2.5.2"
+colorcet = "^3.1.0"
+pydub = "^0.25.1"
+noisereduce = "^3.0.3"
+numexpr = "^2.14.1"
+umap-learn = "^0.5.11"
+scikit-image = "0.25.2"
+[tool.poetry.group.dev.dependencies]
+pre-commit = "^4.2.0"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+
 
 #
 # Scripts
@@ -59,7 +58,7 @@ recursive = true
 [tool.flake8]
 max-line-length = 120
 ignore = ["E203", "E266", "E501", "W503"]
-docstring-convention = "google"
+docstring-convention = "numpy"
 max-complexity = 20
 per-file-ignores = []
 exclude = [
@@ -78,7 +77,7 @@ max-attributes = 20
 
 [tool.black]
 line-length = 120
-target-version = ["py311"]
+target-version = ["py310"]
 
 [tool.isort]
 profile = "black"
@@ -89,10 +88,71 @@ transform-concats = true
 verbose = true
 
 [tool.docformatter]
-style = "google"
+style = "numpy"
 pre-summary-newline = true
 wrap-descriptions = 120
 wrap-summaries = 120
 blank = false
 exclude = []
 recursive = true
+
+[tool.ruff]
+line-length = 120
+
+target-version = "py311"
+
+exclude = [
+  ".git",
+  "migrations",
+  "__pycache__",
+]
+
+[tool.ruff.lint]
+select = [
+    "A",   # Flake8 Built ins
+    "E",   # Error (Flake8)
+    "F",   # Pyflakes (Flake8)
+    "W",   # Warning (Flake8)
+    "I",   # isort (import sorting)
+    "N",   # Naming conventions (Pylint, etc.)
+    "C90", # mccabe complexity (replaces flake8 --max-complexity and mccabe)
+    "B",   # Bugbear (common linting issues)
+    "UP",  # pyupgrade (suggests modern Python syntax)
+    "PLR", # Pylint refactor
+    "PLE", # Pylint error (specific Pylint error rules)
+    "PLW", # Pylint warning (specific Pylint warning rules)
+    "PLC", # Pylint convention (specific Pylint convention rules)
+    "R",   # Refactor (Pylint refactoring suggestions)
+    "TID", # TO DO comments
+    "FAST",# FastAPI
+    "C4",  # List and dict comprehensions
+    "DJ",  # Django
+    "PIE", # Returns and unnecessary returns
+    "Q",   # Double quotes
+    "RET", # Fix return statements
+    "PTH", # Enforce pathlib
+    "ARG", # Unused argument
+    "FLY", # Flynt
+    "NPY", # Numpy specific
+    "PD",  # Pandas specific
+    "RUF", # Ruff specific
+]
+
+ignore = [
+  "E203",  # whitespace before ':', Black already handles this
+  "E266",  # too many leading '#' for comments
+  "E501",  # line too long (we enforce via line-length instead)
+  "RET504",
+  "RUF013",
+  "PTH123"
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy" # Corresponds to flake8's docstring-convention and docformatter style.
+
+[tool.ruff.lint.pylint]
+max-args = 16
+
+[tool.ruff.lint.mccabe]
+# cyclomatic complexity
+max-complexity = 18
