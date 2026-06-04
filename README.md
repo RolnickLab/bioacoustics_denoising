@@ -1,57 +1,7 @@
-# \<YOUR_PROJECT_NAME_HERE>
+# Bioacoustics spectral gating 
 
-[Provide a brief, one-sentence description of your project here.]
+This repository contains code for our spectral gating method that removes small components in the spectral domain before reconstructing the signal. It also contains code for competing methods and evaluating on the NOIZEUS birdsong dataset
 
-______________________________________________________________________
-
-## 🚀 Template Initialization
-
-> **!!!** This section is for the **initial setup** of your new repository.
-> Follow these steps **once**, then **delete this entire "Template Initialization" section** from your `README.md`.
-
-### 1. Create Your Repository
-
-- **Recommended:** On the [template's GitHub page](https://github.com/RolnickLab/lab-poetry-template), click the `Use this template` button. Do not include all branches.
-
-- **Manual:**
-
-  <details>
-      <summary>Click to expand for manual setup instructions</summary>
-
-  ```
-  1. Clone or download this template repository.
-  2. Create or select your new target repository on GitHub.
-  3. Copy all files and folders (except the `.git` folder) from the template into your target repository.
-  ```
-
-  </details>
-
-### 2. Transfer Existing Code (If Applicable)
-
-- **Modules** (Python code meant to be imported) go into the `src/core` folder.
-- **Scripts** (Python files meant to be executed) go into the `scripts/` folder.
-
-What are the differences between `scripts`, `modules` and `packages`?
-
-| Feature             | Script                                                           | Module                                   | Package                                                    |
-| :------------------ | :--------------------------------------------------------------- | :--------------------------------------- | :--------------------------------------------------------- |
-| **Physical Unit**   | A single `.py` file.                                             | A single `.py` file.                     | A directory containing `.py` files and an `__init__.py`.   |
-| **Primary Purpose** | **Action**: To execute a process.                                | **Definition**: To store reusable logic. | **Organization**: To group related modules hierarchically. |
-| **How it's used**   | Run via CLI: `python file.py`. Generally imports python modules. | Imported: `import filename`              | Imported: `import dir.filename`                            |
-| **Scope**           | Specific business logic.                                         | Generic and reusable tools.              | A complete toolkit or library.                             |
-| **Internal State**  | `__name__` is `"__main__"`.                                      | `__name__` is the filename.              | N/A (refers to the structure).                             |
-
-```
-src/core/                     <-- This directory is the Package
-  ├── __init__.py             <-- Marks directory as a Python package
-  ├── utils.py                <-- Module inside the package
-  ├── raster_tools.py         <-- Another module
-  └── landsat/                <-- Sub-package
-      ├── __init__.py
-      └── landsat_loaders.py
-scripts/
-└── process_and_load_landsat.py  <-- Script that imports module functions/classes from raster_tools.py and landsat_loaders.py
-```
 
 ### 3. 📦 Configure the Project
 
