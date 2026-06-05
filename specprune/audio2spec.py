@@ -24,7 +24,7 @@ def samples_to_db(
     )
     return spec
 
-def db_to_samples(
+def spec_to_samples(
     spec: np.ndarray,
     n_fft: int = 2048,
     hop_length: int = 512,
