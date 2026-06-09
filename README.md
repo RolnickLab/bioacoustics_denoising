@@ -45,7 +45,8 @@ This method uses Poetry to create and manage a virtual environment directly with
 3. **Activate Environment:**
 
    ```bash
-   source .venv/bin/activate
+   # This works inside a bash script
+   source $(poetry env info --path)/bin/activate
 
    # (Optional) Alternatively, prefix commands with `poetry run`
    # Example: poetry run python my_script.py
