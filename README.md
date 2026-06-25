@@ -36,19 +36,21 @@ This method uses Poetry to create and manage a virtual environment directly with
    ```bash
    # If Python 3.11 is not available on your system
    # Experimental (Requires poetry >= 2.1.1)
-   poetry python install 3.11
-
-   # Create the environment using Python 3.11
-   poetry env use 3.11
+   poetry python install 3.10
 
    # Install all dependencies from pyproject.toml
    poetry install
+
+   # Need to install pysepm for metrics 
+   source $(poetry env info --path)/bin/activate
+   pip3 install https://github.com/schmiph2/pysepm/archive/master.zip
    ```
 
 3. **Activate Environment:**
 
    ```bash
-   source .venv/bin/activate
+   # This works inside a bash script
+   source $(poetry env info --path)/bin/activate
 
    # (Optional) Alternatively, prefix commands with `poetry run`
    # Example: poetry run python my_script.py
