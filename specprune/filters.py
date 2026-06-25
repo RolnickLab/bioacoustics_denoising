@@ -40,6 +40,11 @@ def wiener_filter(noisy_signal: np.ndarray, sample_rate: int,
     Z_filtered = gain * Z
     _, denoised = istft(Z_filtered, fs=sample_rate,
                         nperseg=frame_size, noverlap=frame_size - hop)
+    
+    if len(denoised) < len(noisy_signal):
+        denoised = np.pad(denoised, (0, len(noisy_signal) - len(denoised)))
+    if len(denoised) > len(noisy_signal):
+        denoised = denoised[:len(noisy_signal)]
 
     return denoised.astype(noisy_signal.dtype)
 

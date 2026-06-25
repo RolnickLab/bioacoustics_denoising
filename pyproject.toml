@@ -23,6 +23,7 @@ noisereduce = "^3.0.3"
 numexpr = "^2.14.1"
 umap-learn = "^0.5.11"
 scikit-image = "0.25.2"
+mir-eval = "^0.8.2"
 [tool.poetry.group.dev.dependencies]
 pre-commit = "^4.2.0"
 

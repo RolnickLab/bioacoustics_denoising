@@ -9,7 +9,7 @@ def wav_to_samples(
     samples, sr = librosa.load(filepath, sr=None)
     return samples, sr
 
-def samples_to_db(
+def samples_to_spec(
     samples: np.ndarray,
     n_fft: int = 2048,
     hop_length: int = 512
