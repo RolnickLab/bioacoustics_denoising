@@ -3,15 +3,15 @@ from pathlib import Path
 
 import numpy as np
 
-from specprune.audio2spec import wav_to_samples, samples_to_spec, spec_to_samples, _amp_to_db
-from specprune.spec_pruning import (
+from 2d_spectral_gating.audio2spec import wav_to_samples, samples_to_spec, spec_to_samples, _amp_to_db
+from 2d_spectral_gating.2d_spectralgating import (
     compute_noise_reduce_mask,
-    compute_specprune_mask,
+    compute_2d_sg_mask,
     apply_mask_to_spec,
 )
-from specprune.filters import wiener_filter, savitzky_golay
-from specprune.evaluate import compute_metrics
-from specprune.plotting import plot_spec_comparison
+from 2d_spectral_gating.filters import wiener_filter, savitzky_golay
+from 2d_spectral_gating.evaluate import compute_metrics
+from 2d_spectral_gating.plotting import plot_spec_comparison
 
 # -----------------------------------------------------------------------------
 # Configuration
@@ -19,7 +19,7 @@ from specprune.plotting import plot_spec_comparison
 
 NOIZEUS_PATH = "/home/mila/j/julien.boussard/scratch/birdsong_noizeus"
 DATA_PATH = "data/example.wav" # Loop through recording + save plots 
-METHOD = "specprune"  # options: noise_reduce, specprune, wiener_filter, savitzky_golay
+METHOD = "2d_spectral_gating"  # options: noise_reduce, 2d_spectral_gating, wiener_filter, savitzky_golay
 
 # STFT / spectrogram parameters
 N_FFT = 2048
@@ -50,7 +50,7 @@ def apply_denoising(
     samples: np.ndarray,
     spec: np.ndarray,
     sr: int,
-    specprune_zscore: float | None = None,
+    2d_sg_zscore: float | None = None,
     noise_reduce_z_score: float | None = None,
     wiener_overlap: float | None = None,
     savgol_degree: int | None = None,
@@ -72,10 +72,10 @@ def apply_denoising(
             len_original_samples=len(samples),
         )
 
-    if method == "specprune":
+    if method == "2d_spectral_gating":
         magnitude = _amp_to_db(spec)
-        z_score_value = specprune_zscore if specprune_zscore is not None else NOISE_REDUCE_Z_SCORE
-        mask = compute_specprune_mask(
+        z_score_value = 2d_sg_zscore if 2d_sg_zscore is not None else NOISE_REDUCE_Z_SCORE
+        mask = compute_2d_sg_mask(
             magnitude,
             z_score_value=z_score_value,
         )
@@ -106,11 +106,11 @@ def apply_denoising(
         )
 
     raise ValueError(
-        f"Unsupported method '{method}'. Choose one of: noise_reduce, specprune, wiener_filter, savitzky_golay"
+        f"Unsupported method '{method}'. Choose one of: noise_reduce, 2d_spectral_gating, wiener_filter, savitzky_golay"
     )
 
 
-METHODS = ["specprune", "noise_reduce", "wiener_filter", "savitzky_golay"]
+METHODS = ["2d_spectral_gating", "noise_reduce", "wiener_filter", "savitzky_golay"]
 
 
 def main(
@@ -126,7 +126,7 @@ def main(
         spec = samples_to_spec(samples, N_FFT, HOP_LENGTH)
         for method in METHODS:
             print(f"Running {method} on single file...")
-            if method == "specprune":
+            if method == "2d_spectral_gating":
                 denoised_samples = apply_denoising(method, samples, spec, sr)
             elif method == "noise_reduce":
                 denoised_samples = apply_denoising(method, samples, spec, sr)
@@ -159,26 +159,10 @@ def main(
         output_root = Path(NOIZEUS_PATH) / f"results_{method}"
         output_root.mkdir(parents=True, exist_ok=True)
 
-        if method in {"specprune", "noise_reduce", "wiener_filter", "savitzky_golay"}:
+        if method in {"2d_spectral_gating", "noise_reduce", "wiener_filter", "savitzky_golay"}:
             # Discover all available noise types for the target recording
             noise_types = ['forest', 'frogs', 'insect', 'rain', 'swamp', 'town', 'waterfall', 'wind']
 
-            # noise_types = set()
-            # for nl in noise_levels:
-            #     noise_level_dir = noisy_root / f"{nl}dB"
-            #     if not noise_level_dir.exists():
-            #         continue
-            #     for wav_file in noise_level_dir.glob(f"{SPEC_PRUNE_SEARCH_TARGET}_*.wav"):
-            #         # Extract noise type from filename
-            #         parts = wav_file.stem.split("_")
-            #         base_parts = SPEC_PRUNE_SEARCH_TARGET.split("_")
-            #         if len(parts) > len(base_parts):
-            #             noise_type = "_".join(parts[len(base_parts):len(base_parts)+1])
-            #             noise_types.add(noise_type)
-            
-            # if not noise_types:
-            #     print(f"No matching recordings found for {SPEC_PRUNE_SEARCH_TARGET}")
-            #     continue
             
             print(f"Found noise types: {sorted(noise_types)}")
             
@@ -210,7 +194,7 @@ def main(
                     clean_samples, _ = wav_to_samples(clean_file)
                     spec = samples_to_spec(samples, N_FFT, HOP_LENGTH)
 
-                    if method == "specprune":
+                    if method == "2d_spectral_gating":
                         search_values = NOISE_REDUCE_SEARCH_VALUES  # SPEC_PRUNE_SEARCH_VALUES
                     elif method == "noise_reduce":
                         search_values = NOISE_REDUCE_SEARCH_VALUES
@@ -223,8 +207,8 @@ def main(
                     best_sdr = -float("inf")
                     for value in search_values:
                         kwargs = {}
-                        if method == "specprune":
-                            kwargs["specprune_zscore"] = float(value)
+                        if method == "2d_spectral_gating":
+                            kwargs["2d_sg_zscore"] = float(value)
                         elif method == "noise_reduce":
                             kwargs["noise_reduce_z_score"] = float(value)
                         elif method == "wiener_filter":
@@ -242,7 +226,7 @@ def main(
                             best_value = value
 
                     if best_value is None:
-                        if method == "specprune":
+                        if method == "2d_spectral_gating":
                             default_value = NOISE_REDUCE_Z_SCORE
                         elif method == "noise_reduce":
                             default_value = NOISE_REDUCE_Z_SCORE
@@ -267,7 +251,7 @@ def main(
                     best_value = best_params[noise_type].get(nl)
                     print(f"best_value USED for {method} {noise_type} at {nl}dB is {best_value}")
                     if best_value is None:
-                        if method == "specprune":
+                        if method == "2d_spectral_gating":
                             best_value = NOISE_REDUCE_Z_SCORE
                         elif method == "noise_reduce":
                             best_value = NOISE_REDUCE_Z_SCORE
@@ -308,8 +292,8 @@ def main(
                         clean_spec = samples_to_spec(clean_samples, N_FFT, HOP_LENGTH)
 
                         kwargs = {}
-                        if method == "specprune":
-                            kwargs["specprune_zscore"] = float(best_value)
+                        if method == "2d_spectral_gating":
+                            kwargs["2d_sg_zscore"] = float(best_value)
                         elif method == "noise_reduce":
                             kwargs["noise_reduce_z_score"] = float(best_value)
                         elif method == "wiener_filter":

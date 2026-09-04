@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.ndimage import label, median_filter, gaussian_filter
 from scipy.signal import fftconvolve
-from specprune.utils import _smoothing_filter
+from 2d_spectral_gating.utils import _smoothing_filter
 
 def compute_noise_reduce_mask(
         spec: np.ndarray,
@@ -15,22 +15,22 @@ def compute_noise_reduce_mask(
 
     return mask
 
-def compute_specprune_mask(
+def compute_2d_sg_mask(
         spec: np.ndarray,
         z_score_value: float = 1,
         n_min: int = 20,
-        pruning_or_median: str = 'gaussian_filter'
+        mean_or_median: str = 'gaussian_filter'
 ):
     
     mu = spec.mean(1)
     sigma = spec.std(1)
     Z_score_array = (spec - mu[:, None]) / sigma[:, None]
 
-    if pruning_or_median == 'median_filter':
+    if mean_or_median == 'median_filter':
         Z_score_array = median_filter(Z_score_array, size=(10, 1))
         mask = Z_score_array > z_score_value
 
-    elif pruning_or_median == 'gaussian_filter':
+    elif mean_or_median == 'gaussian_filter':
         gaussian_mean = gaussian_filter(spec, (5, 0.25)) 
         mask = gaussian_mean > (mu + z_score_value*sigma)[:, None]
 

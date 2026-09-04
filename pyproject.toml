@@ -1,10 +1,10 @@
 [tool.poetry]
-name = "specprune"
+name = "2d_spectral_gating"
 version = "0.1.0"
 description = ""
 authors = ["Julien Boussard <julien.boussard@mila.quebec>"]
 readme = "README.md"
-packages = [{include ="specprune"}]
+packages = [{include ="2d_spectral_gating"}]
 
 [tool.poetry.dependencies]
 python = ">=3.10,<3.13"

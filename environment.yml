@@ -1,4 +1,4 @@
-name: specprune
+name: 2d_spectral_gating
 channels:
   - conda-forge
 dependencies:
