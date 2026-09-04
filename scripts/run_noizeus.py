@@ -3,15 +3,15 @@ from pathlib import Path
 
 import numpy as np
 
-from 2d_spectral_gating.audio2spec import wav_to_samples, samples_to_spec, spec_to_samples, _amp_to_db
-from 2d_spectral_gating.2d_spectralgating import (
+from twodsg.audio2spec import wav_to_samples, samples_to_spec, spec_to_samples, _amp_to_db
+from twodsg.twod_spectralgating import (
     compute_noise_reduce_mask,
     compute_2d_sg_mask,
     apply_mask_to_spec,
 )
-from 2d_spectral_gating.filters import wiener_filter, savitzky_golay
-from 2d_spectral_gating.evaluate import compute_metrics
-from 2d_spectral_gating.plotting import plot_spec_comparison
+from twodsg.filters import wiener_filter, savitzky_golay
+from twodsg.evaluate import compute_metrics
+from twodsg.plotting import plot_spec_comparison
 
 # -----------------------------------------------------------------------------
 # Configuration
@@ -50,7 +50,7 @@ def apply_denoising(
     samples: np.ndarray,
     spec: np.ndarray,
     sr: int,
-    2d_sg_zscore: float | None = None,
+    zscore_2d_sg: float | None = None,
     noise_reduce_z_score: float | None = None,
     wiener_overlap: float | None = None,
     savgol_degree: int | None = None,
@@ -74,7 +74,7 @@ def apply_denoising(
 
     if method == "2d_spectral_gating":
         magnitude = _amp_to_db(spec)
-        z_score_value = 2d_sg_zscore if 2d_sg_zscore is not None else NOISE_REDUCE_Z_SCORE
+        z_score_value = zscore_2d_sg if zscore_2d_sg is not None else NOISE_REDUCE_Z_SCORE
         mask = compute_2d_sg_mask(
             magnitude,
             z_score_value=z_score_value,
@@ -208,7 +208,7 @@ def main(
                     for value in search_values:
                         kwargs = {}
                         if method == "2d_spectral_gating":
-                            kwargs["2d_sg_zscore"] = float(value)
+                            kwargs["zscore_2d_sg"] = float(value)
                         elif method == "noise_reduce":
                             kwargs["noise_reduce_z_score"] = float(value)
                         elif method == "wiener_filter":
@@ -293,7 +293,7 @@ def main(
 
                         kwargs = {}
                         if method == "2d_spectral_gating":
-                            kwargs["2d_sg_zscore"] = float(best_value)
+                            kwargs["zscore_2d_sg"] = float(best_value)
                         elif method == "noise_reduce":
                             kwargs["noise_reduce_z_score"] = float(best_value)
                         elif method == "wiener_filter":

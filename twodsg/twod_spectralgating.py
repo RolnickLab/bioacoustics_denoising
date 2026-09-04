@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.ndimage import label, median_filter, gaussian_filter
 from scipy.signal import fftconvolve
-from 2d_spectral_gating.utils import _smoothing_filter
+from twodsg.utils import _smoothing_filter
 
 def compute_noise_reduce_mask(
         spec: np.ndarray,

@@ -1,10 +1,10 @@
 [tool.poetry]
-name = "2d_spectral_gating"
+name = "twodsg"
 version = "0.1.0"
 description = ""
 authors = ["Julien Boussard <julien.boussard@mila.quebec>"]
 readme = "README.md"
-packages = [{include ="2d_spectral_gating"}]
+packages = [{include ="twodsg"}]
 
 [tool.poetry.dependencies]
 python = ">=3.10,<3.13"
@@ -24,6 +24,8 @@ numexpr = "^2.14.1"
 umap-learn = "^0.5.11"
 scikit-image = "0.25.2"
 mir-eval = "^0.8.2"
+pysepm-evo = "^0.1.1"
+pysepm = {git = "https://github.com/schmiph2/pysepm.git"}
 [tool.poetry.group.dev.dependencies]
 pre-commit = "^4.2.0"
 

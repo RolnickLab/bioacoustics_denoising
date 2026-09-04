@@ -916,6 +916,29 @@ files = [
 ]
 
 [[package]]
+name = "Gammatone"
+version = "1.0"
+description = ""
+optional = false
+python-versions = "*"
+groups = ["main"]
+markers = "python_version <= \"3.11\" or python_version >= \"3.12\""
+files = [
+    {file = "master.zip", hash = "sha256:a33b739c787152035646cf5c1910ae3ff5da556b6d1f8c9d27191a2495ad6612"},
+]
+
+[package.dependencies]
+matplotlib = "*"
+mock = "*"
+nose = "*"
+numpy = "*"
+scipy = "*"
+
+[package.source]
+type = "url"
+url = "https://github.com/detly/gammatone/archive/master.zip"
+
+[[package]]
 name = "glasbey"
 version = "0.3.0"
 description = "Algorithmically generate categorical color palettes"
@@ -1495,6 +1518,24 @@ docs = ["matplotlib (>=3.3.0)", "numpydoc", "sphinx_rtd_theme"]
 tests = ["matplotlib (>=3.3.0)", "pytest", "pytest-cov", "pytest-mpl"]
 
 [[package]]
+name = "mock"
+version = "5.2.0"
+description = "Rolling backport of unittest.mock for all Pythons"
+optional = false
+python-versions = ">=3.6"
+groups = ["main"]
+markers = "python_version <= \"3.11\" or python_version >= \"3.12\""
+files = [
+    {file = "mock-5.2.0-py3-none-any.whl", hash = "sha256:7ba87f72ca0e915175596069dbbcc7c75af7b5e9b9bc107ad6349ede0819982f"},
+    {file = "mock-5.2.0.tar.gz", hash = "sha256:4e460e818629b4b173f32d08bf30d3af8123afbb8e04bb5707a1fd4799e503f0"},
+]
+
+[package.extras]
+build = ["blurb", "twine", "wheel"]
+docs = ["sphinx"]
+test = ["pytest", "pytest-cov"]
+
+[[package]]
 name = "mpmath"
 version = "1.3.0"
 description = "Python library for arbitrary-precision floating-point arithmetic"
@@ -1789,6 +1830,20 @@ tqdm = "*"
 
 [package.extras]
 pytorch = ["torch (>=1.9.0)"]
+
+[[package]]
+name = "nose"
+version = "1.3.7"
+description = "nose extends unittest to make testing easier"
+optional = false
+python-versions = "*"
+groups = ["main"]
+markers = "python_version <= \"3.11\" or python_version >= \"3.12\""
+files = [
+    {file = "nose-1.3.7-py2-none-any.whl", hash = "sha256:dadcddc0aefbf99eea214e0f1232b94f2fa9bd98fa8353711dacb112bfcbbb2a"},
+    {file = "nose-1.3.7-py3-none-any.whl", hash = "sha256:9ff7c6cc443f8c51994b34a667bbcf45afd6d945be7477b52e97516fd17c53ac"},
+    {file = "nose-1.3.7.tar.gz", hash = "sha256:f1bffef9cbc82628f6e7d7b40d7e255aefaa1adb6a1b1d26c69a8b79e6208a98"},
+]
 
 [[package]]
 name = "numba"
@@ -2319,6 +2374,25 @@ test = ["hypothesis (>=6.46.1)", "pytest (>=7.3.2)", "pytest-xdist (>=2.2.0)"]
 xml = ["lxml (>=4.9.2)"]
 
 [[package]]
+name = "pesq"
+version = "0.0.5"
+description = "Python Wrapper for PESQ Score (narrow band and wide band)"
+optional = false
+python-versions = "*"
+groups = ["main"]
+markers = "python_version <= \"3.11\" or python_version >= \"3.12\""
+files = [
+    {file = "master.zip", hash = "sha256:ad4926ed1270ddeb340fe3c5c33277e51db957422a3e77d82b376f984cc89124"},
+]
+
+[package.dependencies]
+numpy = "*"
+
+[package.source]
+type = "url"
+url = "https://github.com/ludlows/python-pesq/archive/master.zip"
+
+[[package]]
 name = "pillow"
 version = "11.2.1"
 description = "Python Imaging Library (Fork)"
@@ -2738,6 +2812,67 @@ files = [
 
 [package.extras]
 diagrams = ["jinja2", "railroad-diagrams"]
+
+[[package]]
+name = "pysepm"
+version = "0.1"
+description = "Computes Objective Quality measures"
+optional = false
+python-versions = "*"
+groups = ["main"]
+markers = "python_version <= \"3.11\" or python_version >= \"3.12\""
+files = []
+develop = false
+
+[package.dependencies]
+numba = "*"
+numpy = "*"
+pesq = {url = "https://github.com/ludlows/python-pesq/archive/master.zip"}
+pystoi = "*"
+scipy = "*"
+SRMRpy = {url = "https://github.com/jfsantos/SRMRpy/archive/master.zip"}
+
+[package.source]
+type = "git"
+url = "https://github.com/schmiph2/pysepm.git"
+reference = "HEAD"
+resolved_reference = "7ef88aff2c56201a2d0470aaeb58e77e47a914d2"
+
+[[package]]
+name = "pysepm-evo"
+version = "0.1.1"
+description = "Computes Objective Quality measures"
+optional = false
+python-versions = "*"
+groups = ["main"]
+markers = "python_version <= \"3.11\" or python_version >= \"3.12\""
+files = [
+    {file = "pysepm-evo-0.1.1.tar.gz", hash = "sha256:788ec68336b1161878907cea55530d11ee8b88c80bd90a032f00f3ecd14eeb33"},
+    {file = "pysepm_evo-0.1.1-py3-none-any.whl", hash = "sha256:13bdde15ee281bd327b72b4bacff753c7a151a495585683de9aaf5bce0338e65"},
+]
+
+[package.dependencies]
+numba = "*"
+numpy = "*"
+pystoi = "*"
+scipy = "*"
+
+[[package]]
+name = "pystoi"
+version = "0.4.1"
+description = "Computes Short Term Objective Intelligibility measure"
+optional = false
+python-versions = "*"
+groups = ["main"]
+markers = "python_version <= \"3.11\" or python_version >= \"3.12\""
+files = [
+    {file = "pystoi-0.4.1-py2.py3-none-any.whl", hash = "sha256:e277b671663d26d35a2416c9c8010a74084e6c3970354506398051a554896939"},
+    {file = "pystoi-0.4.1.tar.gz", hash = "sha256:1c6f50d6fbfee46b00c922458cdbd27228d9830ca81cea788fd600fc2f7de6e4"},
+]
+
+[package.dependencies]
+numpy = "*"
+scipy = "*"
 
 [[package]]
 name = "python-dateutil"
@@ -3179,6 +3314,27 @@ numpy = "*"
 [package.extras]
 docs = ["linkify-it-py", "myst-parser", "sphinx", "sphinx-book-theme"]
 test = ["pytest"]
+
+[[package]]
+name = "SRMRpy"
+version = "1.0"
+description = ""
+optional = false
+python-versions = "*"
+groups = ["main"]
+markers = "python_version <= \"3.11\" or python_version >= \"3.12\""
+files = [
+    {file = "master.zip", hash = "sha256:283b023e264f41066fa9aea5d66f3bb7bf97c14074b8b86f0de713306bed2e9d"},
+]
+
+[package.dependencies]
+Gammatone = {url = "https://github.com/detly/gammatone/archive/master.zip"}
+numpy = "*"
+scipy = "*"
+
+[package.source]
+type = "url"
+url = "https://github.com/jfsantos/SRMRpy/archive/master.zip"
 
 [[package]]
 name = "sympy"
@@ -3783,4 +3939,4 @@ propcache = ">=0.2.1"
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.10,<3.13"
-content-hash = "267c92011ce8b4dd75ee0e4573d9791b3c3af9d91cbc995a654def9ed4e46f95"
+content-hash = "9677998c971ac758b65e3a8626409972e2351831d9c1eef2858ad324f7e553e6"
