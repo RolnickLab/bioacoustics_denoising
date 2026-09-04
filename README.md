@@ -106,27 +106,3 @@ How to install / run scripts
 
 This template is designed for reproducibility using the `poetry.lock` file.
 
-## 🛠️ Development Workflow
-
-### Adding Dependencies
-
-To add new dependencies, see the [Contributing guidelines](CONTRIBUTING.md#adding-dependencies).
-
-### Pre-commit
-
-This project uses `pre-commit` for automated code formatting and linting. The hooks are defined in `.pre-commit-config.yaml`.
-
-- **Installation:** The `pre-commit install` command (in the [Quick Start](#-quick-start)) installs git hooks that run automatically before each commit.
-- **Automatic Fixes:** When you `git commit`, `pre-commit` will run. It will automatically fix many formatting issues (like `black`). If it makes changes, your commit will be aborted. Simply `git add .` the changes and commit again.
-- **Manual Run:** You can run all checks on all files manually at any time:
-  ```bash
-  pre-commit run --all-files
-  ```
-- **Uninstalling:** To remove the git hooks:
-  ```bash
-  pre-commit uninstall
-  ```
-
-### Contributing
-
-Please read and follow the [Contributing guidelines](CONTRIBUTING.md) for details on submitting code, running tests, and managing dependencies.
