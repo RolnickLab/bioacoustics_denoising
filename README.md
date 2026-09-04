@@ -42,8 +42,7 @@ This method uses Poetry to create and manage a virtual environment directly with
    poetry install
 
    # Need to install pysepm for metrics 
-   source $(poetry env info --path)/bin/activate
-   pip3 install https://github.com/schmiph2/pysepm/archive/master.zip
+   poetry add git+https://github.com/schmiph2/pysepm.git
    ```
 
 3. **Activate Environment:**
